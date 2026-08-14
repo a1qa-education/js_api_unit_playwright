@@ -1,48 +1,26 @@
 // @ts-check
-import { test, expect } from '@playwright/test';
-import { baseURL } from './constants';
+import { test, expect } from './fixtures';
+import { Pet, Category } from './models';
 
-const randomString = crypto.randomUUID();
-const petId = Date.now();
+test('Test Case 3 - Update a Pet', async ({ request, createdPetIds }) => {
+  const newPet = new Pet({
+    name: `pet-${crypto.randomUUID()}`,
+    status: 'available',
+  });
 
-test('Test Case 3 - Update a Pet', async ({ request }) => {
-    const newPet = {
-        id: petId,
-        name: randomString,
-        category: null,
-        photoUrls: [],
-        tags: [],
-        status: 'available',
-    };
+  // TODO: create the pet; assert status code and push its id to createdPetIds for teardown
 
-    const updatedPet = {
-        id: newPet.id,
-        name: newPet.name,
-        category: {
-            id: new Date().getTime(),
-            name: crypto.randomUUID(),
-        },
-        photoUrls: [],
-        tags: [],
-        status: 'available',
-    };
-    // Create a pet using POST method
+  const updatedPet = new Pet({
+    id: newPet.id, // replace with the actual created pet id from the response
+    name: newPet.name,
+    category: new Category({
+      id: Date.now(),
+      name: crypto.randomUUID(),
+    }),
+    status: 'available',
+  });
 
-    // validate the response status code
+  // TODO: update the pet's category via PUT; assert status code and the response category name
 
-    // Update the created pet category using PUT method
-
-    // validate the response status code and the updated pet's details
-
-    // Retrieve the updated pet using GET method and validate its details
-
-    // validate the response status code for GET request
-
-    // expect the retrieved pet's category name to match the updated category name
-});
-
-test.afterEach(async ({ request }) => {
-  // delete the created pet using its ID
-
-  // validate the response status code for deletion
+  // TODO: retrieve the pet again and assert its category name matches the update
 });

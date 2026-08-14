@@ -1,31 +1,16 @@
 // @ts-check
-import { test, expect } from '@playwright/test';
-import { baseURL } from './constants';
+import { test, expect } from './fixtures';
+import { Pet } from './models';
 
-const randomString = crypto.randomUUID();
-const petId = Date.now();
-
-test('Test Case 1 - Create a Pet', async ({ request }) => {
-  const newPet = {
-    id: petId,
-    name: randomString,
-    category: null,
-    photoUrls: [],
-    tags: [],
+test('Test Case 1 - Create a Pet', async ({ request, createdPetIds }) => {
+  const newPet = new Pet({
+    name: `pet-${crypto.randomUUID()}`,
     status: 'available',
-  };
+  });
 
-  // const response = ... to create a pet using POST method
+  // TODO: send the create-pet request; assert status code, content type, and the Access-Control-Allow-Methods header
 
-  // validate the response status code and the created pet's details
+  // TODO: extract the created pet's id and push it to createdPetIds for teardown
 
-  // expect Content type of the response is JSON
-
-  // expect response header ‘Access-Control-Allow-Methods’ to include 'DELETE'
-});
-
-test.afterEach(async ({ request }) => {
-  // delete the created pet using its ID
-
-  // validate the response status code for deletion
+  // TODO: assert the created pet's name matches
 });
